@@ -1,0 +1,27 @@
+[package]
+name = "exa-economy"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "ExaEconomy — modular economy suite (ledger + optional PVault, P2P trades, dynamic shop, Buy-Now auction house & buy orders) for Pumpkin MC"
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+default = []
+pvault = ["dep:pvault-ipc"]
+
+[dependencies]
+exa-core = { path = "../../", features = ["app", "storage", "commands", "text", "i18n", "config", "nbt", "gui", "ipc", "placeholders", "bossbar", "pdc"] }
+pumpkin-plugin-api = { git = "https://github.com/Pumpkin-MC/Pumpkin" }
+pvault-ipc = { git = "https://github.com/vyPal/PVault", optional = true }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+
+[profile.release]
+lto = true
+opt-level = "s"
+codegen-units = 1
+strip = "symbols"
